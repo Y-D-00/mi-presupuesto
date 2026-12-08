@@ -347,6 +347,11 @@ prueba('Se rechaza un archivo que no es respaldo de la app', () => {
   lanzaError(() => leerRespaldo('{"a":1}'), 'no es un respaldo');
   lanzaError(() => leerRespaldo('texto'), 'no es un respaldo');
 });
+prueba('Datos antiguos sin tema quedan con el tema Pastel', () => {
+  const { tema, ...antiguos } = datosVacios();
+  igual(adaptar(antiguos).tema, 'pastel');
+  igual(leerRespaldo(crearRespaldo({ ...datosVacios(), tema: 'oscuro' })).tema, 'oscuro');
+});
 prueba('Datos de una versión futura no se cargan (para no dañarlos)', () => {
   lanzaError(() => adaptar({ ...datosVacios(), version: VERSION_DATOS + 1 }), 'versión más nueva');
 });

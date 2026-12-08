@@ -25,6 +25,7 @@ export const VERSION_DATOS = 1;
  * movimientos [{ id, tipo:'gasto'|'ingreso', fecha:'AAAA-MM-DD', monto, detalle,
  *                categoriaId | fijoId | ingresoId (o null si es "Otro ingreso") }]
  * objetivos   [{ id, nombre, meta, inicial, fechaLimite:'AAAA-MM', porcentaje }]
+ * tema        'pastel' | 'claro' | 'oscuro' — colores elegidos (los datos antiguos sin tema quedan en 'pastel')
  */
 export function datosVacios() {
   return {
@@ -40,6 +41,7 @@ export function datosVacios() {
       { id: 'viaje', nombre: 'Viaje', meta: 0, inicial: 0, fechaLimite: null, porcentaje: 0 },
       { id: 'compra', nombre: 'Compra grande', meta: 0, inicial: 0, fechaLimite: null, porcentaje: 0 },
     ],
+    tema: 'pastel',
   };
 }
 

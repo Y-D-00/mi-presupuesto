@@ -26,7 +26,7 @@ export function dibujarMovimientos() {
   if (!lista.length) {
     return `${selectorMes()}
       <section class="tarjeta vacio">
-        <div class="dibujo" aria-hidden="true">🌷</div>
+        <div class="dibujo" aria-hidden="true">${datos.tema === 'pastel' ? '🌷' : '🧾'}</div>
         <h2>Sin movimientos</h2>
         <p>Aún no hay ingresos ni gastos en ${nombreMes(estado.mes)}.</p>
         <a class="boton" href="#agregar">Agregar uno</a>

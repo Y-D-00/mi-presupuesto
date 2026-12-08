@@ -13,8 +13,9 @@ import {
   campoTexto, campoMonto, campoDia,
 } from '../ui.js';
 import { pesos, nombreMes, leerMonto, escapar, hoy, mesDe } from '../util.js';
+import { TEMAS, aplicarTema, temaValido } from '../tema.js';
 
-export const VERSION_APP = '1.0';
+export const VERSION_APP = '1.1';
 
 const SECCIONES = {
   ingresos: {
@@ -88,6 +89,21 @@ export function dibujarAjustes() {
       <div class="fila">
         <strong>${datos.mesInicio ? nombreMes(datos.mesInicio) : 'Se fija al guardar tu primer dato'}</strong>
         ${datos.mesInicio ? '<button type="button" class="boton chico secundario" data-accion="mes-inicio">Cambiar</button>' : ''}
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Apariencia</h2>
+      <p class="suave">Elige los colores de la app.</p>
+      <div class="temas" role="group" aria-label="Tema de colores">
+        ${TEMAS.map((t) => `
+          <button type="button" class="tema-opcion" data-accion="tema" data-tema="${t.id}"
+                  aria-pressed="${temaValido(datos.tema) === t.id}">
+            <span class="tema-muestra" style="background:${t.fondo}" aria-hidden="true">
+              ${t.muestras.map((c) => `<i style="background:${c}"></i>`).join('')}
+            </span>
+            <span>${t.nombre}</span>
+          </button>`).join('')}
       </div>
     </section>
 
@@ -257,10 +273,13 @@ function importar() {
     const archivo = selector.files?.[0];
     if (!archivo) return;
     try {
-      const nuevos = leerRespaldo(await archivo.text());
+      const texto = await archivo.text();
+      const nuevos = leerRespaldo(texto);
+      // Un respaldo antiguo (sin tema) conserva los colores que estás usando ahora.
+      if (!('tema' in JSON.parse(texto))) nuevos.tema = obtener().tema;
       const pregunta = 'Esto reemplazará TODOS los datos actuales de la app por los del respaldo. ¿Continuar?';
       if (!window.confirm(pregunta)) return;
-      if (reemplazar(nuevos)) avisar('Respaldo importado.');
+      if (reemplazar(nuevos)) { aplicarTema(nuevos.tema); avisar('Respaldo importado.'); }
       else avisar('No se pudo guardar el respaldo en el teléfono.');
       redibujar();
     } catch (error) {
@@ -280,6 +299,12 @@ export function alTocarAjustes(accion, boton) {
     entregarArchivo(`mi-presupuesto-respaldo-${hoy()}.json`, crearRespaldo(obtener()), 'application/json');
   }
   if (accion === 'importar') importar();
+  if (accion === 'tema') {
+    const datos = obtener();
+    datos.tema = temaValido(boton.dataset.tema);
+    aplicarTema(datos.tema);
+    guardarYAvisar(`Tema ${TEMAS.find((t) => t.id === datos.tema).nombre} aplicado.`);
+  }
   if (accion === 'csv') {
     entregarArchivo(`mi-presupuesto-movimientos-${hoy()}.csv`, movimientosACSV(obtener()), 'text/csv');
   }

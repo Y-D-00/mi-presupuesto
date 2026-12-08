@@ -1,6 +1,6 @@
 /* ============================================================
    Mi Presupuesto — estilos
-   Colores pastel definidos una sola vez aquí arriba.
+   Los colores de cada tema están definidos una sola vez aquí arriba.
    ============================================================ */
 
 @font-face {
@@ -11,44 +11,125 @@
   src: url('fuentes/montserrat.woff2') format('woff2');
 }
 
+/* ------------------------------------------------------------
+   TEMAS DE COLOR
+   Cada tema define los mismos nombres; la app usa solo estos nombres.
+   - pastel (el original), claro (neutro) y oscuro (neutro).
+   El tema elegido se guarda en el teléfono y se marca en <html data-tema="...">.
+   Los colores del gráfico están revisados para daltonismo en cada tema.
+   ------------------------------------------------------------ */
+
+/* Pastel (el original) */
 :root {
-  --rosado: #F9B9C0;
-  --rosado-claro: #FFEEEB;
-  --verde: #DFF0D0;
-  --lila: #E9CFF4;
-  --durazno: #FCE1C8;
-
-  --texto: #2E2430;          /* texto principal, oscuro */
+  --fondo: #FFEEEB;          /* fondo de la pantalla */
+  --superficie: #FFFFFF;     /* tarjetas, menú inferior y hojas */
+  --texto: #2E2430;          /* texto principal */
   --texto-suave: #6B5A68;    /* textos secundarios */
-  --blanco: #FFFFFF;
   --borde: #F1D9D6;
-
-  /* tonos más intensos solo para barras y alertas (para que se lean bien) */
-  --rosado-fuerte: #E98A96;
-  --lila-fuerte: #B98AD0;
-  --verde-fuerte: #8CC46A;
-  --durazno-fuerte: #F0A868;
-  --alerta: #A3243B;
+  --acento: #F9B9C0;         /* botones y elemento elegido */
+  --acento-fuerte: #E98A96;  /* ícono de Agregar y campo activo */
+  --tinte-1: #DFF0D0;        /* tarjetas y botones de color (antes verde) */
+  --tinte-2: #E9CFF4;        /* (antes lila) */
+  --tinte-3: #FCE1C8;        /* (antes durazno) */
+  --barra-1: #8CC46A;
+  --barra-2: #B98AD0;
+  --barra-3: #F0A868;
+  --alerta: #9B2036;         /* solo para avisos de exceso o atraso */
+  --fondo-alerta: #F9B9C0;
+  --texto-ingreso: #3F7A22;
+  --gris: #EEE6EA;
+  --eje: #CDB7BB;
+  --capa: rgba(255, 255, 255, 0.55);
+  --capa-fuerte: rgba(255, 255, 255, 0.7);
+  --linea-tarjeta: rgba(46, 36, 48, 0.1);
+  --resalte: rgba(249, 185, 192, 0.25);
+  --velo: rgba(46, 36, 48, 0.35);
+  --sombra: 0 2px 10px rgba(120, 60, 80, 0.08);
+  --sombra-color: rgba(120, 60, 80, 0.06);
+  --serie-positiva: #5E9E3F; /* gráfico: ahorro */
+  --serie-negativa: #C9508F; /* gráfico: ahorro negativo */
 
   --radio: 18px;
-  --sombra: 0 2px 10px rgba(120, 60, 80, 0.08);
   --alto-nav: 64px;
-
   color-scheme: light;
+}
+
+/* Claro (neutro): grises suaves con azul pizarra */
+:root[data-tema="claro"] {
+  --fondo: #F3F4F6;
+  --superficie: #FFFFFF;
+  --texto: #1E2530;
+  --texto-suave: #5A6472;
+  --borde: #E1E5EA;
+  --acento: #CDD9E6;
+  --acento-fuerte: #4F6F91;
+  --tinte-1: #E1ECE5;
+  --tinte-2: #E2E8F1;
+  --tinte-3: #ECEAE6;
+  --barra-1: #5F8F74;
+  --barra-2: #5F7FA3;
+  --barra-3: #8C8678;
+  --alerta: #A3243B;
+  --fondo-alerta: #F6E3E6;
+  --texto-ingreso: #2F6B4A;
+  --gris: #E9ECEF;
+  --eje: #C3CAD2;
+  --capa: rgba(255, 255, 255, 0.6);
+  --capa-fuerte: rgba(255, 255, 255, 0.75);
+  --linea-tarjeta: rgba(30, 37, 48, 0.1);
+  --resalte: rgba(79, 111, 145, 0.12);
+  --velo: rgba(20, 25, 32, 0.35);
+  --sombra: 0 2px 10px rgba(30, 40, 55, 0.07);
+  --sombra-color: rgba(30, 40, 55, 0.06);
+  --serie-positiva: #5E9E3F;
+  --serie-negativa: #C9508F;
+  color-scheme: light;
+}
+
+/* Oscuro (neutro): grafito con azul pizarra */
+:root[data-tema="oscuro"] {
+  --fondo: #14171B;
+  --superficie: #1F242A;
+  --texto: #E7EAEE;
+  --texto-suave: #A2ACB7;
+  --borde: #333A42;
+  --acento: #3B5068;
+  --acento-fuerte: #8FB3D9;
+  --tinte-1: #1E2D26;
+  --tinte-2: #222A37;
+  --tinte-3: #2A2925;
+  --barra-1: #78B593;
+  --barra-2: #8DA7CB;
+  --barra-3: #B3AC9E;
+  --alerta: #F08A9C;
+  --fondo-alerta: #3A2329;
+  --texto-ingreso: #7CC29C;
+  --gris: #2C3239;
+  --eje: #4A535D;
+  --capa: rgba(255, 255, 255, 0.05);
+  --capa-fuerte: rgba(255, 255, 255, 0.08);
+  --linea-tarjeta: rgba(255, 255, 255, 0.08);
+  --resalte: rgba(143, 179, 217, 0.12);
+  --velo: rgba(0, 0, 0, 0.55);
+  --sombra: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --sombra-color: rgba(0, 0, 0, 0.4);
+  --serie-positiva: #6FB04E;
+  --serie-negativa: #D86AA6;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--rosado-claro);
+  background: var(--fondo);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--rosado-claro);
+  background: var(--fondo);
   color: var(--texto);
   font-family: 'Montserrat', -apple-system, 'Segoe UI', sans-serif;
   font-size: 16px;
@@ -61,7 +142,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--rosado-claro);
+  background: var(--fondo);
   padding: calc(env(safe-area-inset-top) + 14px) 16px 10px;
 }
 .encabezado h1 {
@@ -86,10 +167,10 @@ body {
   z-index: 10;
   display: flex;
   justify-content: space-around;
-  background: var(--blanco);
+  background: var(--superficie);
   border-top: 1px solid var(--borde);
   padding: 6px 4px calc(env(safe-area-inset-bottom) + 6px);
-  box-shadow: 0 -2px 12px rgba(120, 60, 80, 0.06);
+  box-shadow: 0 -2px 12px var(--sombra-color);
 }
 .nav-inferior a {
   flex: 1;
@@ -114,13 +195,13 @@ body {
   stroke-linejoin: round;
 }
 .nav-inferior a.activo { color: var(--texto); }
-.nav-inferior a.activo svg { background: var(--rosado); border-radius: 10px; padding: 2px; width: 34px; }
-.nav-inferior .nav-agregar svg { color: var(--rosado-fuerte); }
+.nav-inferior a.activo svg { background: var(--acento); color: var(--texto); border-radius: 10px; padding: 2px; width: 34px; }
+.nav-inferior .nav-agregar svg { color: var(--acento-fuerte); }
 .nav-inferior .nav-agregar.activo svg { color: var(--texto); }
 
 /* ---------- Tarjetas ---------- */
 .tarjeta {
-  background: var(--blanco);
+  background: var(--superficie);
   border-radius: var(--radio);
   padding: 16px;
   margin-bottom: 14px;
@@ -131,10 +212,10 @@ body {
   font-size: 17px;
   font-weight: 700;
 }
-.tarjeta.rosado  { background: var(--rosado); }
-.tarjeta.verde   { background: var(--verde); }
-.tarjeta.lila    { background: var(--lila); }
-.tarjeta.durazno { background: var(--durazno); }
+.tarjeta.rosado  { background: var(--acento); }
+.tarjeta.verde   { background: var(--tinte-1); }
+.tarjeta.lila    { background: var(--tinte-2); }
+.tarjeta.durazno { background: var(--tinte-3); }
 
 .cifra-grande {
   font-size: 34px;
@@ -170,7 +251,7 @@ body {
   margin-top: 12px;
 }
 .mini-cifras > div {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--capa);
   border-radius: 12px;
   padding: 10px 12px;
 }
@@ -179,7 +260,7 @@ body {
 /* ---------- Barras de progreso ---------- */
 .barra {
   height: 10px;
-  background: var(--rosado-claro);
+  background: var(--fondo);
   border-radius: 99px;
   overflow: hidden;
   margin: 8px 0 4px;
@@ -188,12 +269,12 @@ body {
   display: block;
   height: 100%;
   width: 0;
-  background: var(--lila-fuerte);
+  background: var(--barra-2);
   border-radius: 99px;
   transition: width 0.4s ease;
 }
-.barra.verde > span   { background: var(--verde-fuerte); }
-.barra.durazno > span { background: var(--durazno-fuerte); }
+.barra.verde > span   { background: var(--barra-1); }
+.barra.durazno > span { background: var(--barra-3); }
 .barra.excedida > span { background: var(--alerta); }
 
 /* ---------- Selector de mes ---------- */
@@ -201,7 +282,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--blanco);
+  background: var(--superficie);
   border-radius: 99px;
   padding: 4px;
   margin-bottom: 14px;
@@ -211,7 +292,7 @@ body {
   width: 44px; height: 44px;
   border: none;
   border-radius: 50%;
-  background: var(--rosado-claro);
+  background: var(--fondo);
   color: var(--texto);
   font-size: 22px;
   font-family: inherit;
@@ -229,7 +310,7 @@ body {
   padding: 0 20px;
   border: none;
   border-radius: 14px;
-  background: var(--rosado);
+  background: var(--acento);
   color: var(--texto);
   font-family: inherit;
   font-size: 16px;
@@ -239,10 +320,10 @@ body {
 }
 .boton:active { transform: scale(0.98); }
 .boton.ancho { width: 100%; }
-.boton.secundario { background: var(--blanco); border: 1.5px solid var(--rosado); }
-.boton.lila { background: var(--lila); }
-.boton.verde { background: var(--verde); }
-.boton.peligro { background: var(--blanco); color: var(--alerta); border: 1.5px solid var(--alerta); }
+.boton.secundario { background: var(--superficie); border: 1.5px solid var(--acento); }
+.boton.lila { background: var(--tinte-2); }
+.boton.verde { background: var(--tinte-1); }
+.boton.peligro { background: var(--superficie); color: var(--alerta); border: 1.5px solid var(--alerta); }
 .boton.chico { min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
 
 /* ---------- Formularios ---------- */
@@ -261,14 +342,14 @@ body {
   padding: 10px 14px;
   border: 1.5px solid var(--borde);
   border-radius: 12px;
-  background: var(--blanco);
+  background: var(--superficie);
   color: var(--texto);
   font-family: inherit;
   font-size: 16px;            /* 16px evita que el iPhone haga zoom al escribir */
 }
 .campo input:focus,
 .campo select:focus,
-.campo textarea:focus { outline: none; border-color: var(--rosado-fuerte); }
+.campo textarea:focus { outline: none; border-color: var(--acento-fuerte); }
 
 /* ---------- Listas ---------- */
 .lista { list-style: none; margin: 0; padding: 0; }
@@ -291,12 +372,12 @@ body {
   font-weight: 700;
   white-space: nowrap;
 }
-.estado.pagado    { background: var(--verde); }
-.estado.pendiente { background: var(--durazno); }
-.estado.atrasado  { background: var(--rosado); color: var(--alerta); }
+.estado.pagado    { background: var(--tinte-1); }
+.estado.pendiente { background: var(--tinte-3); }
+.estado.atrasado  { background: var(--fondo-alerta); color: var(--alerta); }
 
 .alerta {
-  background: var(--rosado);
+  background: var(--fondo-alerta);
   color: var(--alerta);
   border-radius: 12px;
   padding: 10px 14px;
@@ -317,7 +398,7 @@ body {
 .intro { margin: 0 0 12px; }
 .pie { text-align: center; margin-top: 8px; }
 
-.tarjeta .lista li { padding: 0; border-bottom-color: rgba(46, 36, 48, 0.1); }
+.tarjeta .lista li { padding: 0; border-bottom-color: var(--linea-tarjeta); }
 .fila-boton {
   width: 100%;
   display: flex;
@@ -340,7 +421,7 @@ body {
 .fila-boton::after { content: '›'; font-size: 22px; color: var(--texto-suave); margin-left: -4px; }
 
 .tarjeta > .boton.chico { margin-top: 10px; }
-.tarjeta .boton.secundario { background: rgba(255, 255, 255, 0.7); }
+.tarjeta .boton.secundario { background: var(--capa-fuerte); }
 .botones-columna { display: grid; gap: 10px; }
 
 /* Campo de monto con el signo $ adelante */
@@ -351,11 +432,33 @@ body {
 }
 .con-signo input { padding-left: 30px; font-weight: 700; }
 
+/* Selector de tema */
+.temas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tema-opcion {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 10px 6px;
+  border: 2px solid var(--borde);
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+.tema-opcion[aria-pressed="true"] { border-color: var(--texto); }
+.tema-opcion[aria-pressed="true"] > span:last-child::before { content: '✓ '; }
+.tema-muestra {
+  display: flex; gap: 4px; justify-content: center; align-items: center;
+  width: 100%; height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+}
+.tema-muestra i { width: 16px; height: 16px; border-radius: 50%; }
+
 /* ---------- Agregar: tipo, monto y botones de categoría ---------- */
 .segmentado {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--rosado-claro);
+  background: var(--fondo);
   border-radius: 14px;
   padding: 4px;
   margin-bottom: 14px;
@@ -372,7 +475,7 @@ body {
   color: var(--texto-suave);
   cursor: pointer;
 }
-.segmentado input:checked + span { background: var(--rosado); color: var(--texto); box-shadow: var(--sombra); }
+.segmentado input:checked + span { background: var(--acento); color: var(--texto); box-shadow: var(--sombra); }
 .segmentado input:focus-visible + span, .chip input:focus-visible + span { outline: 2px solid var(--texto); }
 
 .monto-grande .con-signo input { font-size: 28px; min-height: 60px; padding-left: 36px; }
@@ -390,16 +493,16 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
-.chip.verde span   { background: var(--verde); }
-.chip.lila span    { background: var(--lila); }
-.chip.durazno span { background: var(--durazno); }
-.chip.gris span    { background: #EEE6EA; }
-.chip input:checked + span { background: var(--rosado); border-color: var(--texto); }
+.chip.verde span   { background: var(--tinte-1); }
+.chip.lila span    { background: var(--tinte-2); }
+.chip.durazno span { background: var(--tinte-3); }
+.chip.gris span    { background: var(--gris); }
+.chip input:checked + span { background: var(--acento); border-color: var(--texto); }
 
 /* ---------- Movimientos ---------- */
 .totales-mes { margin: 0 0 6px; }
-.totales-mes > div.durazno { background: var(--durazno); }
-.totales-mes > div.lila { background: var(--lila); }
+.totales-mes > div.durazno { background: var(--tinte-3); }
+.totales-mes > div.lila { background: var(--tinte-2); }
 .dia { font-size: 14px; font-weight: 700; color: var(--texto-suave); margin: 16px 4px 6px; }
 .lista-movimientos { padding-top: 4px; padding-bottom: 4px; }
 .icono-tipo {
@@ -409,10 +512,10 @@ body {
   border-radius: 50%;
   font-weight: 700; font-size: 18px;
 }
-.icono-tipo.verde { background: var(--verde); }
-.icono-tipo.lila { background: var(--lila); }
-.icono-tipo.durazno { background: var(--durazno); }
-.monto-fila.ingreso { color: #3F7A22; }
+.icono-tipo.verde { background: var(--tinte-1); }
+.icono-tipo.lila { background: var(--tinte-2); }
+.icono-tipo.durazno { background: var(--tinte-3); }
+.monto-fila.ingreso { color: var(--texto-ingreso); }
 .lista-movimientos .fila-boton > span:nth-child(2) { min-width: 0; }
 .lista-movimientos small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -428,8 +531,8 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
-.segmentado.botones button[aria-selected="true"] { background: var(--rosado); color: var(--texto); box-shadow: var(--sombra); }
-.segmentado.botones { background: var(--blanco); box-shadow: var(--sombra); }
+.segmentado.botones button[aria-selected="true"] { background: var(--acento); color: var(--texto); box-shadow: var(--sombra); }
+.segmentado.botones { background: var(--superficie); box-shadow: var(--sombra); }
 
 .nota { font-size: 13px; color: var(--texto-suave); margin: 8px 0 0; }
 .tarjeta h2 + .nota.sin-margen { margin: -6px 0 4px; }
@@ -454,15 +557,10 @@ body {
 .suma-porcentajes { font-size: 16px; margin: 4px 0 12px; }
 
 /* ---------- Gráfico anual ---------- */
-:root {
-  /* Colores revisados para que se distingan también con daltonismo */
-  --serie-positiva: #5E9E3F;   /* ahorro */
-  --serie-negativa: #C9508F;   /* ahorro negativo */
-}
 .grafico { position: relative; }
 .grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
 .grafico .guia { stroke: var(--borde); stroke-width: 1; }
-.grafico .eje { stroke: #CDB7BB; stroke-width: 1; }
+.grafico .eje { stroke: var(--eje); stroke-width: 1; }
 .grafico .texto-eje { font-size: 10px; fill: var(--texto-suave); font-family: inherit; font-variant-numeric: tabular-nums; }
 .grafico .texto-eje.actual { fill: var(--texto); font-weight: 700; }
 .grafico .zona-toque { fill: transparent; }
@@ -472,7 +570,7 @@ body {
 .grafico .marca-meta { stroke: var(--texto); stroke-width: 2; stroke-linecap: round; }
 .grafico .mes-grafico { cursor: pointer; outline: none; }
 .grafico .mes-grafico.activo .zona-toque,
-.grafico .mes-grafico:focus-visible .zona-toque { fill: rgba(249, 185, 192, 0.25); }
+.grafico .mes-grafico:focus-visible .zona-toque { fill: var(--resalte); }
 .globo {
   min-height: 20px;
   margin-top: 6px;
@@ -507,11 +605,11 @@ body {
   padding: 0;
   border: none;
   border-radius: 24px 24px 0 0;
-  background: var(--blanco);
+  background: var(--superficie);
   color: var(--texto);
   overflow-y: auto;
 }
-.hoja::backdrop { background: rgba(46, 36, 48, 0.35); }
+.hoja::backdrop { background: var(--velo); }
 .hoja[open] { animation: subir 0.25s ease-out; }
 @keyframes subir { from { transform: translateY(40px); opacity: 0; } }
 .hoja-contenido { padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px); }
@@ -520,7 +618,7 @@ body {
 .cerrar {
   width: 40px; height: 40px;
   border: none; border-radius: 50%;
-  background: var(--rosado-claro);
+  background: var(--fondo);
   color: var(--texto);
   font-size: 16px;
   cursor: pointer;
@@ -537,7 +635,7 @@ body {
   transform: translateX(-50%) translateY(20px);
   max-width: calc(100% - 32px);
   background: var(--texto);
-  color: var(--blanco);
+  color: var(--superficie);
   padding: 12px 18px;
   border-radius: 14px;
   font-size: 14px;

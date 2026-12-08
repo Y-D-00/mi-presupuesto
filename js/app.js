@@ -3,6 +3,7 @@
 // ============================================================
 
 import { cargar, sePuedeGuardar, pedirAlmacenamientoPersistente } from './datos.js';
+import { aplicarTema } from './tema.js';
 import { sumarMeses } from './util.js';
 import { estado, avisar } from './ui.js';
 import { dibujarResumen, alMostrarResumen, alTocarResumen } from './pantallas/resumen.js';
@@ -79,7 +80,7 @@ function registrarModoSinInternet() {
 
 // ---------- Inicio ----------
 
-cargar();
+aplicarTema(cargar().tema);
 mostrar();
 if (!sePuedeGuardar()) avisar('Atención: este navegador no permite guardar datos.');
 pedirAlmacenamientoPersistente();
