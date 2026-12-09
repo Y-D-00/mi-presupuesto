@@ -138,6 +138,25 @@ export function resumenDelMes(datos, mes, hoy) {
   };
 }
 
+/**
+ * Cuánto se gastó en cada categoría y gasto fijo del mes, de mayor a menor
+ * (para el gráfico "¿En qué gastaste?"). Lo que no calza con ninguna
+ * asignación vigente (por ejemplo, de una categoría eliminada) va a "Otros".
+ * `parte` es el porcentaje del gasto total del mes.
+ */
+export function gastoPorAsignacion(r) {
+  const items = [
+    ...r.categorias.map((c) => ({ nombre: c.nombre, monto: c.gastado, tipo: 'categoria' })),
+    ...r.fijos.map((f) => ({ nombre: f.nombre, monto: f.pagado, tipo: 'fijo' })),
+  ];
+  const otros = r.gastos - sumar(items, 'monto');
+  if (otros > 0) items.push({ nombre: 'Otros', monto: otros, tipo: 'otro' });
+  return items
+    .filter((i) => i.monto > 0)
+    .sort((a, b) => b.monto - a.monto || a.nombre.localeCompare(b.nombre, 'es'))
+    .map((i) => ({ ...i, parte: r.gastos > 0 ? Math.round((i.monto / r.gastos) * 100) : 0 }));
+}
+
 /** Ingresos, gastos y ahorro de cada mes de un año, más los totales. */
 export function vistaAnual(datos, anio, hoy) {
   const mesHoy = mesDe(hoy);

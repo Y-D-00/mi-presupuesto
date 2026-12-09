@@ -13,7 +13,7 @@ import { limpiarMovimiento, movimientosDelMes } from './movimientos.js';
 import { crearRespaldo, leerRespaldo, movimientosACSV } from './respaldo.js';
 import {
   mesesEntre, diasQueQuedan, totalesDelMes, categoriasDelMes, puedoGastar, estadoFijos,
-  ahorroConfirmado, resumenDelMes, vistaAnual, sumaPorcentajes, progresoObjetivos,
+  ahorroConfirmado, resumenDelMes, vistaAnual, sumaPorcentajes, progresoObjetivos, gastoPorAsignacion,
 } from './calculos.js';
 
 // ---------- Mini herramienta de pruebas ----------
@@ -296,6 +296,27 @@ prueba('Vista anual 2026: totales del año', () => {
   igual(v.meses.length, 12);
   igual([v.ingresos, v.gastos, v.ahorro], [3499999, 1430000, 2069999]);
   igual([v.meses[10].situacion, v.meses[11].situacion], ['terminado', 'en curso']);
+});
+
+prueba('Gráfico "¿En qué gastaste?": de mayor a menor, con fijos y porcentajes', () => {
+  const d = ejemplo();
+  d.movimientos.push(mov('gasto', '2026-12-05', 400000, { fijoId: 'arriendo' }));
+  const r = resumenDelMes(d, '2026-12', HOY);
+  const g = gastoPorAsignacion(r);
+  // Total diciembre: 400.000 + 130.000 + 50.000 = 580.000 (sin montos en cero)
+  igual(g.map((i) => [i.nombre, i.monto, i.tipo, i.parte]), [
+    ['Arriendo', 400000, 'fijo', 69],
+    ['Salidas', 130000, 'categoria', 22],
+    ['Supermercado', 50000, 'categoria', 9],
+  ]);
+});
+prueba('Gráfico: lo de categorías eliminadas aparece como "Otros"', () => {
+  const d = ejemplo();
+  eliminarDesde(d, 'categorias', 'transporte', '2026-12');
+  d.movimientos.push(mov('gasto', '2026-12-04', 7000, { categoriaId: 'transporte' }));
+  const g = gastoPorAsignacion(resumenDelMes(d, '2026-12', HOY));
+  igual(g[g.length - 1], { nombre: 'Otros', monto: 7000, tipo: 'otro', parte: 4 });
+  igual(g.reduce((s, i) => s + i.monto, 0), 187000);
 });
 
 grupo('Plan mensual (cambios por mes)');

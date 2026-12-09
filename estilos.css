@@ -277,6 +277,19 @@ body {
 .barra.durazno > span { background: var(--barra-3); }
 .barra.excedida > span { background: var(--alerta); }
 
+/* Gráfico "¿En qué gastaste?": una barra por asignación, la más larga = la mayor */
+.lista.grafico-asignaciones li { display: block; padding: 10px 0; }
+.grafico-asignaciones .fila { gap: 8px; align-items: baseline; }
+.grafico-asignaciones .fila > span:last-child { white-space: nowrap; }
+.barra-asignacion { height: 12px; margin-top: 6px; }
+.barra-asignacion > span {
+  display: block;
+  height: 100%;
+  border-radius: 0 6px 6px 0;
+  background: var(--acento-fuerte);
+}
+.barra-asignacion.tipo-otro > span { background: var(--eje); }
+
 /* ---------- Selector de mes ---------- */
 .selector-mes {
   display: flex;

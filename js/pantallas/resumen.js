@@ -4,7 +4,7 @@
 // ============================================================
 
 import { obtener, guardar } from '../datos.js';
-import { resumenDelMes, ahorroConfirmado, vistaAnual } from '../calculos.js';
+import { resumenDelMes, ahorroConfirmado, vistaAnual, gastoPorAsignacion } from '../calculos.js';
 import { agregarMovimiento } from '../movimientos.js';
 import { estado, selectorMes, avisar, abrirHoja, errorHoja, redibujar } from '../ui.js';
 import {
@@ -97,7 +97,30 @@ function tarjetaCategorias(r) {
     </section>`;
 }
 
-const NOMBRE_ESTADO = { pagado: 'Pagado', pendiente: 'Pendiente', atrasado: 'Atrasado' };
+// Gráfico de barras horizontales: cuánto se fue a cada asignación, de mayor a menor.
+function tarjetaEnQueGastaste(r) {
+  const items = gastoPorAsignacion(r);
+  if (!items.length) return '';
+  const mayor = items[0].monto;
+  const TIPO = { categoria: 'Categoría', fijo: 'Gasto fijo', otro: 'Otros gastos' };
+  return `
+    <section class="tarjeta">
+      <h2>¿En qué gastaste?</h2>
+      <p class="nota sin-margen">Total ${pesos(r.gastos)} en ${nombreMes(r.mes)}</p>
+      <ul class="lista grafico-asignaciones">
+        ${items.map((i) => `
+          <li role="img" aria-label="${escapar(i.nombre)}: ${pesos(i.monto)}, ${i.parte}% del gasto">
+            <div class="fila">
+              <span><strong>${escapar(i.nombre)}</strong> <small class="suave">${TIPO[i.tipo]}</small></span>
+              <span><strong>${pesos(i.monto)}</strong> <small class="suave">${i.parte}%</small></span>
+            </div>
+            <div class="barra-asignacion tipo-${i.tipo}"><span style="width:${Math.max(2, Math.round((i.monto / mayor) * 100))}%"></span></div>
+          </li>`).join('')}
+      </ul>
+    </section>`;
+}
+
+const NOMBRE_ESTADO ={ pagado: 'Pagado', pendiente: 'Pendiente', atrasado: 'Atrasado' };
 
 function tarjetaFijos(r) {
   if (!r.fijos.length) return '';
@@ -154,7 +177,8 @@ function dibujarMes() {
       ${tarjetaPuedesGastar(r)}
       ${tarjetaAhorro(r, confirmado)}
       ${tarjetaCategorias(r)}
-      ${tarjetaFijos(r)}`}`;
+      ${tarjetaFijos(r)}
+      ${tarjetaEnQueGastaste(r)}`}`;
 }
 
 // ---------- Vista del año ----------
