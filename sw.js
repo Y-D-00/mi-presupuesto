@@ -7,7 +7,7 @@
 // el número de VERSION para que el teléfono descargue la copia nueva.
 // ============================================================
 
-const VERSION = 'v1.2';
+const VERSION = 'v1.2.1';
 const NOMBRE_COPIA = `mi-presupuesto-${VERSION}`;
 
 const ARCHIVOS = [
@@ -37,10 +37,12 @@ const ARCHIVOS = [
 ];
 
 // Al instalar: descarga y guarda todos los archivos de esta versión.
+// { cache: 'reload' } pide cada archivo directo a internet, sin usar copias
+// viejas que el navegador pudiera tener guardadas (así no se mezclan versiones).
 self.addEventListener('install', (evento) => {
   evento.waitUntil(
     caches.open(NOMBRE_COPIA)
-      .then((copia) => copia.addAll(ARCHIVOS))
+      .then((copia) => copia.addAll(ARCHIVOS.map((archivo) => new Request(archivo, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });

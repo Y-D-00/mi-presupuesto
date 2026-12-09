@@ -15,7 +15,7 @@ import {
 import { pesos, nombreMes, leerMonto, escapar, hoy, mesDe } from '../util.js';
 import { TEMAS, aplicarTema, temaValido } from '../tema.js';
 
-export const VERSION_APP = '1.2';
+export const VERSION_APP = '1.2.1';
 
 const SECCIONES = {
   ingresos: {
